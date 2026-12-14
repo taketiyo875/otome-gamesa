@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>放課後、きみと。｜乙女ゲーム</title>
+<style>
+:root{
+  --ink:#463b45;--muted:#8d7e89;--pink:#e9a9bd;--rose:#c87591;
+  --cream:#fffaf7;--paper:#fff;--line:#f0dfe5;--green:#a8bcae;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#fff8f7,#f7f4f8);color:var(--ink);font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+header{padding:38px 20px 28px;text-align:center;background:radial-gradient(circle at 20% 20%,#fff 0 8%,transparent 9%),linear-gradient(120deg,#f8dfe6,#eee5f1);border-bottom:1px solid #f0d8e1}
+.eyebrow{letter-spacing:.25em;font-size:11px;color:#9c7183}
+h1{font-family:serif;font-weight:500;letter-spacing:.12em;font-size:clamp(27px,5vw,42px);margin:12px 0 8px}
+header p{margin:0;color:#816d79;font-size:13px}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:15px;background:#fff9}
+nav button,.filter button{border:1px solid var(--line);background:white;color:var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer}
+nav button.active,.filter button.active{background:var(--rose);color:white;border-color:var(--rose)}
+main{max-width:1100px;margin:26px auto;padding:0 18px 60px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 0 15px}
+h2{font-family:serif;font-weight:500;letter-spacing:.08em;margin:0;font-size:25px}
+.small{font-size:12px;color:var(--muted)}
+.filter{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
+.person{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:.18s;box-shadow:0 5px 18px #6c45500a}
+.person:hover{transform:translateY(-3px);box-shadow:0 10px 24px #6c455018}
+.portrait{height:126px;background:linear-gradient(135deg,#f8e4e9,#eeeaf4);display:grid;place-items:center;color:#b17e91;font-family:serif;font-size:36px;position:relative}
+.portrait:after{content:"CHARACTER";position:absolute;bottom:10px;font:9px sans-serif;letter-spacing:.2em;color:#b18b9a}
+.person-info{padding:13px 15px 16px}
+.class-tag{font-size:10px;letter-spacing:.12em;color:var(--rose)}
+.person h3{font-size:17px;margin:5px 0 7px}
+.person p{font-size:12px;color:var(--muted);margin:0;line-height:1.7}
+.tagline{display:inline-block;margin-top:9px;background:#fbf1f4;border-radius:99px;padding:4px 9px;font-size:10px;color:#a16d81}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:22px}
+.profile-layout{display:grid;grid-template-columns:170px 1fr;gap:20px}
+.profile-art{min-height:200px;border-radius:15px;background:linear-gradient(145deg,#f8e4e9,#eeeaf4);display:grid;place-items:center;color:#b17e91;font:44px serif}
+.profile-layout h3{font-size:23px;margin:5px 0}
+dl{display:grid;grid-template-columns:90px 1fr;gap:8px 12px;font-size:13px;margin:15px 0}
+dt{color:var(--muted)}dd{margin:0}
+.action{border:0;background:var(--rose);color:white;border-radius:999px;padding:11px 19px;cursor:pointer;font-size:13px}
+.action.secondary{background:#f5e9ee;color:#87596c}
+.storybox{background:#fff;border:1px solid var(--line);border-radius:20px;max-width:720px;margin:20px auto;padding:22px;box-shadow:0 8px 28px #6c45500b}
+.story-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
+.scene{min-height:155px;padding:28px 8px 18px;line-height:2;font-size:15px;white-space:pre-line}
+.speaker{font-family:serif;color:var(--rose);font-size:18px}
+.choices{display:grid;gap:9px}
+.choices button{border:1px solid var(--line);background:#fff9fb;border-radius:12px;padding:13px;text-align:left;color:var(--ink);cursor:pointer}
+.choices button:hover{border-color:var(--rose);background:#fff2f6}
+.hidden{display:none!important}
+.heart{color:#d47796}
+footer{text-align:center;padding:25px;color:#a18e99;font-size:11px}
+@media(max-width:560px){.profile-layout{grid-template-columns:1fr}.profile-art{min-height:125px}.section-head{align-items:start;flex-direction:column}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.portrait{height:100px}.person-info{padding:11px}.person h3{font-size:15px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">SCHOOL LOVE STORY</div>
+  <h1>放課後、きみと。</h1>
+  <p>まだ知らないきみのこと、少しずつ教えて。</p>
+</header>
+<nav>
+  <button class="active" data-page="characters">登場人物</button>
+  <button data-page="story">ストーリー</button>
+  <button data-page="about">ゲームについて</button>
+</nav>
+<main>
+  <section id="characters">
+    <div class="section-head"><div><div class="small">CHARACTER FILE</div><h2>登場人物</h2></div><div class="small" id="count">11 CHARACTERS</div></div>
+    <div class="filter" id="filters"></div>
+    <div class="grid" id="characterGrid"></div>
+    <div class="panel hidden" id="profile"></div>
+  </section>
+
+  <section id="story" class="hidden">
+    <div class="section-head"><div><div class="small">STORY MODE</div><h2>ストーリー</h2></div></div>
+    <div class="panel">
+      <p>誰との物語を始める？ キャラクターを選んで、放課後の時間を過ごそう。</p>
+      <div class="filter" id="routeChoices"></div>
+    </div>
+    <div class="storybox hidden" id="storyBox">
+      <div class="story-top"><span id="chapter">PROLOGUE</span><span>好感度 <b class="heart" id="affection">♡ 0</b></span></div>
+      <div class="scene"><div class="speaker" id="speaker">まなみ</div><div id="storyText"></div></div>
+      <div class="choices" id="choices"></div>
+      <p class="small" id="storyNote">※このバージョンは導入部分のサンプルです。</p>
+    </div>
+  </section>
+
+  <section id="about" class="hidden">
+    <div class="section-head"><div><div class="small">ABOUT THIS GAME</div><h2>ゲームについて</h2></div></div>
+    <div class="panel">
+      <p><b>主人公：まなみ</b><br>1年E組・16歳。黒髪のポニーテールに薄ピンクのシュシュ、ぱっつん前髪。清楚系。</p>
+      <p>このゲームは、学校を舞台にしたオリジナル乙女ゲームの試作版です。</p>
+      <p>プロフィールや会話、好感度システムを用意しています。キャラクターの立ち絵・詳しいストーリー・エンディングは、設定に合わせてこれから追加できます。</p>
+      <button class="action secondary" onclick="showPage('characters')">登場人物を見る</button>
+    </div>
+  </section>
+</main>
+<footer>放課後、きみと。　— original school love story —</footer>
+<script>
+const characters = [
+ {id:"fuj",name:"花守 藤次郎",reading:"",cls:"1-A",hair:"黒髪・ウルフカット",personality:"ミステリアス、不思議",note:"名家の出身"},
+ {id:"hik",name:"羽鳥 輝",reading:"はとり ひかる",cls:"1-A",hair:"髪長め（少し結んでいる）",personality:"優しい、穏やか、儚い",note:"森林系イケメン（酸素を吐き出してそう）"},
+ {id:"chin",name:"陳 軫",reading:"",cls:"1-B",hair:"黒髪・長めマッシュ（センター分け）",personality:"クズ",note:"中華系"},
+ {id:"kazu",name:"秋葉 和真",reading:"",cls:"1-C",hair:"茶髪・ポンパドール（襟足短め）",personality:"未設定",note:"主人公の男友達"},
+ {id:"manami",name:"まなみ",reading:"",cls:"1-E",hair:"黒髪・ポニーテール（薄ピンクのシュシュ）、前髪ぱっつん",personality:"清楚系",note:"主人公・16歳",hero:true},
+ {id:"tori",name:"田村 桃李",reading:"たむら とうり",cls:"1-E",hair:"黒髪・シースルーマッシュ、メガネ",personality:"メロ男、全肯定系イケメン",note:"田村心也の双子の兄"},
+ {id:"hanamichi",name:"古川 花満",reading:"こがわ はなみち",cls:"1-E",hair:"黒髪・伸ばしっぱなし坊主、短髪",personality:"未設定",note:"まなみと幼馴染。陳軫と田村双子と仲がいい"},
+ {id:"hinata",name:"茂木 日向",reading:"もぎ ひなた",cls:"1-G",hair:"茶髪・短髪",personality:"優しい、文武両道、明るい、犬系",note:""},
+ {id:"ayato",name:"本山 綾斗",reading:"もとやま あやと",cls:"1-G",hair:"茶髪",personality:"おもしろい、可愛い系",note:"日向と仲がいい"},
+ {id:"mutsuki",name:"橋本 睦月",reading:"",cls:"1-H",hair:"茶髪・無造作マッシュ、高身長",personality:"優しい、穏やか",note:""},
+ {id:"shinya",name:"田村 心也",reading:"たむら しんや",cls:"1-H",hair:"金髪、メガネなし",personality:"チャラい",note:"田村桃李の双子の弟（桃李と似た顔）"}
+];
+const grid=document.getElementById("characterGrid"), filters=document.getElementById("filters");
+let selectedClass="すべて", selected=null, route=null, affection=0, step=0;
+const classes=["すべて","1-A","1-B","1-C","1-E","1-G","1-H"];
+filters.innerHTML=classes.map(c=>`<button class="${c==="すべて"?"active":""}" data-class="${c}">${c}</button>`).join("");
+filters.addEventListener("click",e=>{const b=e.target.closest("button[data-class]");if(!b)return;selectedClass=b.dataset.class;filters.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));renderCharacters()});
+function renderCharacters(){
+ const list=characters.filter(c=>selectedClass==="すべて"||c.cls===selectedClass);
+ grid.innerHTML=list.map(c=>`<article class="person" data-id="${c.id}"><div class="portrait">${c.hero?"♡":c.name.slice(0,1)}</div><div class="person-info"><div class="class-tag">${c.cls}${c.hero?" ・ MAIN CHARACTER":""}</div><h3>${c.name}</h3><p>${c.personality}</p><span class="tagline">${c.hero?"主人公":c.note||"プロフィールを見る"}</span></div></article>`).join("");
+ document.getElementById("count").textContent=`${list.length} / 11 CHARACTERS`;
+}
+grid.addEventListener("click",e=>{const card=e.target.closest(".person");if(card)showProfile(card.dataset.id)});
+function showProfile(id){
+ const c=characters.find(x=>x.id===id);if(!c)return;selected=c;
+ const p=document.getElementById("profile");p.classList.remove("hidden");
+ p.innerHTML=`<div class="profile-layout"><div class="profile-art">${c.hero?"♡":c.name.slice(0,1)}</div><div><div class="class-tag">${c.cls}${c.hero?" ・ PROTAGONIST":""}</div><h3>${c.name}</h3>${c.reading?`<div class="small">${c.reading}</div>`:""}<dl><dt>外見</dt><dd>${c.hair}</dd><dt>性格</dt><dd>${c.personality}</dd><dt>備考</dt><dd>${c.note||"—"}</dd></dl>${c.hero?'<span class="small">主人公のプロフィール</span>':`<button class="action" onclick="startRoute('${c.id}')">この人のストーリーへ</button>`}</div></div>`;
+ p.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function showPage(page){
+ document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("hidden",s.id!==page));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+}
+function buildRoutes(){
+ document.getElementById("routeChoices").innerHTML=characters.filter(c=>!c.hero).map(c=>`<button data-route="${c.id}">${c.name} <span class="small">(${c.cls})</span></button>`).join("");
+}
+document.getElementById("routeChoices").addEventListener("click",e=>{const b=e.target.closest("button[data-route]");if(b)startRoute(b.dataset.route)});
+function startRoute(id){
+ route=characters.find(c=>c.id===id);if(!route)return;affection=0;step=0;
+ showPage("story");document.getElementById("storyBox").classList.remove("hidden");renderScene();
+}
+function renderScene(){
+ document.getElementById("chapter").textContent="PROLOGUE ・ 放課後";
+ document.getElementById("affection").textContent=`♡ ${affection}`;
+ document.getElementById("speaker").textContent=step===0?"まなみ":route.name;
+ document.getElementById("storyText").textContent=step===0
+ ?`放課後。教室を出たところで、${route.name}と顔を合わせた。\n\nまなみ「……あ、${route.name}くん。」`
+ :step===1?`${route.name}「どうしたの？」\n\nいつもと少し違う雰囲気に、なんと返そうか迷ってしまう。`
+ :`${route.name}「そっか。じゃあ、また明日。」\n\n短い会話だったけれど、少しだけ距離が近づいた気がした。`;
+ const choices=document.getElementById("choices");
+ if(step===0){choices.innerHTML=`<button data-choice="1">「ちょうど会いたかったんだ」</button><button data-choice="0">「偶然だね」</button><button data-choice="2">「何してたの？」</button>`}
+ else if(step===1){choices.innerHTML=`<button data-choice="1">笑顔で話しかける</button><button data-choice="0">少し様子を見る</button><button data-choice="2">思い切って質問する</button>`}
+ else{choices.innerHTML=`<button onclick="startRoute('${route.id}')">もう一度このルートを遊ぶ</button><button onclick="showPage('characters')">登場人物に戻る</button>`}
+}
+document.getElementById("choices").addEventListener("click",e=>{const b=e.target.closest("button[data-choice]");if(!b)return;affection+=Number(b.dataset.choice);step++;renderScene()});
+renderCharacters();buildRoutes();
+</script>
+</body>
+</html>
